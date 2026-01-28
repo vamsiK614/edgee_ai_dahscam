@@ -5,7 +5,14 @@ from src.utils.preprocessing import letterbox
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MODEL_PATH = PROJECT_ROOT / "models" / "yolov5" / "yolov5n.onnx"
-
+ALLOWED_CLASS_NAMES = {
+    "person",
+    "car",
+    "truck",
+    "bus",
+    "motorcycle",
+    "bicycle",
+}
 
 class OpenCVDNNDetector:
     def __init__(self, input_size=640, conf_threshold=0.5, nms_threshold=0.45):
