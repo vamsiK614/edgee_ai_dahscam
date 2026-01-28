@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 from pathlib import Path
-
+from src.utils.preprocessing import letterbox
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MODEL_PATH = PROJECT_ROOT / "models" / "yolov5" / "yolov5n.onnx"
@@ -19,28 +19,27 @@ class OpenCVDNNDetector:
         print(f"?? Loading YOLOv5 ONNX via OpenCV DNN:\n   {MODEL_PATH}")
 
         self.net = cv2.dnn.readNetFromONNX(str(MODEL_PATH))
-
-        # Force CPU (NEON optimized)
         self.net.setPreferableBackend(cv2.dnn.DNN_BACKEND_OPENCV)
         self.net.setPreferableTarget(cv2.dnn.DNN_TARGET_CPU)
 
         print("? OpenCV DNN network initialized")
 
     def infer(self, frame):
-        """
-        Run YOLOv5 inference + decoding + NMS using OpenCV DNN.
+        orig_h, orig_w = frame.shape[:2]
 
-        Args:
-            frame (np.ndarray): BGR OpenCV frame
-
-        Returns:
-            boxes, confidences, class_ids
-        """
-
-        h, w = frame.shape[:2]
-
-        blob = cv2.dnn.blobFromImage(
+        # -------------------------------------------------
+        # 1. LETTERBOX (matches YOUR implementation)
+        # -------------------------------------------------
+        img, scale, left, top = letterbox(
             frame,
+            new_shape=self.input_size
+        )
+
+        # -------------------------------------------------
+        # 2. Create blob
+        # -------------------------------------------------
+        blob = cv2.dnn.blobFromImage(
+            img,
             scalefactor=1 / 255.0,
             size=(self.input_size, self.input_size),
             swapRB=True,
@@ -48,48 +47,66 @@ class OpenCVDNNDetector:
         )
 
         self.net.setInput(blob)
-        outputs = self.net.forward()[0]  # shape: (25200, 85)
+
+        # -------------------------------------------------
+        # 3. Forward pass
+        # -------------------------------------------------
+        outputs = self.net.forward()
+        outputs = outputs.reshape(-1, outputs.shape[-1])
 
         boxes = []
         confidences = []
         class_ids = []
 
+        # -------------------------------------------------
+        # 4. Decode YOLOv5 outputs
+        # -------------------------------------------------
         for det in outputs:
-            scores = det[5:]
-            class_id = np.argmax(scores)
-            confidence = scores[class_id] * det[4]
+            class_scores = det[5:]
+            class_id = int(np.argmax(class_scores))
+            confidence = float(class_scores[class_id])
 
             if confidence < self.conf_threshold:
                 continue
 
-            cx, cy, bw, bh = det[0:4]
+            # YOLO outputs are normalized to input_size
+            cx, cy, bw, bh = det[:4]
 
-            # YOLOv5 outputs are relative to input_size
-            scale_x = w / self.input_size
-            scale_y = h / self.input_size
+            # Convert center -> top-left (input space)
+            x = cx - bw / 2
+            y = cy - bh / 2
 
-            x = int((cx - bw / 2) * self.input_size * scale_x)
-            y = int((cy - bh / 2) * self.input_size * scale_y)
-            bw = int(bw * self.input_size * scale_x)
-            bh = int(bh * self.input_size * scale_y)
+            # Undo letterbox
+            x = (x - left) / scale
+            y = (y - top) / scale
+            bw /= scale
+            bh /= scale
 
+            # Clip to image bounds
+            x = max(0, min(orig_w - 1, x))
+            y = max(0, min(orig_h - 1, y))
+            bw = max(0, min(orig_w - x, bw))
+            bh = max(0, min(orig_h - y, bh))
 
-            boxes.append([x, y, bw, bh])
-            confidences.append(float(confidence))
+            boxes.append([int(x), int(y), int(bw), int(bh)])
+            confidences.append(confidence)
             class_ids.append(class_id)
 
+        # -------------------------------------------------
+        # 5. Non-Maximum Suppression
+        # -------------------------------------------------
         indices = cv2.dnn.NMSBoxes(
-            boxes, confidences, self.conf_threshold, self.nms_threshold
+            boxes,
+            confidences,
+            self.conf_threshold,
+            self.nms_threshold,
         )
 
-        final_boxes = []
-        final_confidences = []
-        final_class_ids = []
-
+        final_boxes, final_confs, final_ids = [], [], []
         for i in indices:
             i = int(i)
             final_boxes.append(boxes[i])
-            final_confidences.append(confidences[i])
-            final_class_ids.append(class_ids[i])
+            final_confs.append(confidences[i])
+            final_ids.append(class_ids[i])
 
-        return final_boxes, final_confidences, final_class_ids
+        return final_boxes, final_confs, final_ids

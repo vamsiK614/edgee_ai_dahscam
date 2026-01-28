@@ -2,7 +2,7 @@
 model:
   path: models/yolov5/yolov5n.onnx
   input_size: 640
-  confidence_threshold: 0.5
+  confidence_threshold: 0.8
   nms_threshold: 0.45
 
 # Camera settings
@@ -14,3 +14,4 @@ camera:
 # Runtime
 runtime:
   show_fps: true
+  infer_every_n_frames: 2
