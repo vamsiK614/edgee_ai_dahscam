@@ -4,12 +4,6 @@ def draw_detections(frame, boxes, confidences, class_ids, class_names):
     for box, conf, cls_id in zip(boxes, confidences, class_ids):
         label_name = class_names[cls_id]
 
-        # FILTER CLASSES
-        if label_name not in {
-            "person", "car", "truck", "bus", "motorcycle", "bicycle"
-        }:
-            continue
-
         x, y, w, h = box
         label = f"{label_name}: {conf:.2f}"
 
@@ -25,4 +19,3 @@ def draw_detections(frame, boxes, confidences, class_ids, class_names):
         )
 
     return frame
-

@@ -5,13 +5,24 @@ model:
   confidence_threshold: 0.8
   nms_threshold: 0.45
 
+  allowed_classes:
+    - person
+    - car
+    - truck
+    - bus
+    - motorcycle
+    - bicycle
+
 # Camera settings
 camera:
-  width: 640
-  height: 480
+  width: 480
+  height: 360
   index: 0
 
 # Runtime
 runtime:
   show_fps: true
+  show_window: true
   infer_every_n_frames: 2
+
+
