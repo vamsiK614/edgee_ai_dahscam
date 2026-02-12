@@ -2,16 +2,14 @@
 model:
   path: models/yolov5/yolov5n.onnx
   input_size: 320
-  confidence_threshold: 0.8
+  confidence_threshold: 0.45
   nms_threshold: 0.45
 
-  allowed_classes:
-    - person
-    - car
-    - truck
-    - bus
-    - motorcycle
-    - bicycle
+  allowed_classes:  
+    - longitudinal crack
+    - transverse crack
+    - aligator crack
+    - pothole
 
 # Camera settings
 camera:
@@ -23,6 +21,6 @@ camera:
 runtime:
   show_fps: true
   show_window: true
-  infer_every_n_frames: 2
+  infer_every_n_frames: 1
 
 

@@ -41,7 +41,7 @@ class OpenCVDNNDetector:
             img,
             scalefactor=1 / 255.0,
             size=(self.input_size, self.input_size),
-            swapRB=True,
+            swapRB=False,
             crop=False,
         )
 
@@ -61,9 +61,10 @@ class OpenCVDNNDetector:
         # 4. Decode YOLOv5 outputs
         # -------------------------------------------------
         for det in outputs:
+            obj_conf=det[4]
             class_scores = det[5:]
             class_id = int(np.argmax(class_scores))
-            confidence = float(class_scores[class_id])
+            confidence = float(obj_conf*class_scores[class_id])
 
             if confidence < self.conf_threshold:
                 continue

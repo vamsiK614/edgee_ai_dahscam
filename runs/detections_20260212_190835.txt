@@ -1,0 +1,50 @@
+# Edge AI Dashcam Detection Log
+# Model: yolov5n.onnx
+# Started: 2026-02-12 19:08:36
+
+2026-02-12T19:08:50, pothole, 0.61, frame=63
+2026-02-12T19:08:50, pothole, 0.48, frame=63
+2026-02-12T19:08:50, pothole, 0.33, frame=63
+2026-02-12T19:08:51, pothole, 0.59, frame=64
+2026-02-12T19:08:51, pothole, 0.74, frame=65
+2026-02-12T19:08:53, pothole, 0.39, frame=77
+2026-02-12T19:08:53, pothole, 0.50, frame=78
+2026-02-12T19:08:53, pothole, 0.50, frame=79
+2026-02-12T19:08:53, pothole, 0.54, frame=80
+2026-02-12T19:08:53, pothole, 0.54, frame=81
+2026-02-12T19:08:54, pothole, 0.39, frame=82
+2026-02-12T19:08:54, pothole, 0.54, frame=83
+2026-02-12T19:08:54, pothole, 0.38, frame=83
+2026-02-12T19:08:54, pothole, 0.35, frame=83
+2026-02-12T19:08:54, pothole, 0.31, frame=83
+2026-02-12T19:08:54, pothole, 0.56, frame=84
+2026-02-12T19:08:56, pothole, 0.51, frame=96
+2026-02-12T19:08:56, pothole, 0.47, frame=96
+2026-02-12T19:08:56, pothole, 0.32, frame=96
+2026-02-12T19:08:56, pothole, 0.35, frame=97
+2026-02-12T19:08:58, pothole, 0.51, frame=107
+2026-02-12T19:08:59, longitudinal crack, 0.33, frame=112
+2026-02-12T19:08:59, longitudinal crack, 0.35, frame=115
+2026-02-12T19:09:00, longitudinal crack, 0.34, frame=117
+2026-02-12T19:09:00, longitudinal crack, 0.33, frame=118
+2026-02-12T19:09:01, pothole, 0.54, frame=125
+2026-02-12T19:09:01, pothole, 0.32, frame=125
+2026-02-12T19:09:04, longitudinal crack, 0.41, frame=143
+2026-02-12T19:09:05, longitudinal crack, 0.40, frame=146
+2026-02-12T19:09:05, longitudinal crack, 0.37, frame=147
+2026-02-12T19:09:05, longitudinal crack, 0.44, frame=149
+2026-02-12T19:09:05, longitudinal crack, 0.42, frame=150
+2026-02-12T19:09:05, longitudinal crack, 0.44, frame=151
+2026-02-12T19:09:07, longitudinal crack, 0.33, frame=158
+2026-02-12T19:09:07, pothole, 0.55, frame=159
+2026-02-12T19:09:09, longitudinal crack, 0.33, frame=172
+2026-02-12T19:09:10, longitudinal crack, 0.37, frame=176
+2026-02-12T19:09:11, longitudinal crack, 0.35, frame=183
+2026-02-12T19:09:11, longitudinal crack, 0.38, frame=184
+2026-02-12T19:09:12, longitudinal crack, 0.31, frame=189
+2026-02-12T19:09:12, longitudinal crack, 0.33, frame=192
+2026-02-12T19:09:12, longitudinal crack, 0.33, frame=192
+2026-02-12T19:09:14, longitudinal crack, 0.35, frame=202
+2026-02-12T19:09:16, longitudinal crack, 0.38, frame=211
+2026-02-12T19:09:17, longitudinal crack, 0.36, frame=218
+2026-02-12T19:09:17, longitudinal crack, 0.31, frame=220

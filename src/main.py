@@ -80,7 +80,7 @@ def main():
     try:
         while True:
             frame = picam2.capture_array()
-            frame = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
+            #frame = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
 
             frame_count += 1
 
