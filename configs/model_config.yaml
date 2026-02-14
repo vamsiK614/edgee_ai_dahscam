@@ -5,7 +5,8 @@ model:
   confidence_threshold: 0.45
   nms_threshold: 0.45
 
-  allowed_classes:  
+  allowed_classes: 
+    - person 
     - longitudinal crack
     - transverse crack
     - aligator crack
@@ -20,7 +21,7 @@ camera:
 # Runtime
 runtime:
   show_fps: true
-  show_window: true
+  show_window: false
   infer_every_n_frames: 1
-
+  save_detection_images: true
 

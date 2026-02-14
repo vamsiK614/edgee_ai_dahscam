@@ -1,0 +1,5 @@
+# Edge AI Dashcam Detection Log
+# Model: yolov5n.onnx
+# Started: 2026-02-14 17:32:48
+
+2026-02-14T17:33:14, pothole, 0.57, frame=132

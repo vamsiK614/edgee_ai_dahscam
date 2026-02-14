@@ -1,4 +1,0 @@
-# Edge AI Dashcam Detection Log
-# Model: yolov5n.onnx
-# Started: 2026-02-12 18:58:16
-
