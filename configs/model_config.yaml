@@ -6,7 +6,6 @@ model:
   nms_threshold: 0.45
 
   allowed_classes: 
-    - person 
     - longitudinal crack
     - transverse crack
     - aligator crack

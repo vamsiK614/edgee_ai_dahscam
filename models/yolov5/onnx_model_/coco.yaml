@@ -1,9 +1,0 @@
-colors:
-- [104, 15, 138]
-- [56, 15, 138]
-- [138, 15, 21]
-- [15, 124, 138]
-names: [longitudinal crack, transverse crack, aligator crack, pothole]
-nc: 4  
-train: ../images/train
-val: ../images/val
